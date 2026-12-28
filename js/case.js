@@ -24,12 +24,19 @@
     // hold the section only where list and picture fit the window; a little scaling is allowed on low screens
     const fit = () => {
       ['--u', '--ph', '--gp', '--hh'].forEach(v => g.style.removeProperty(v)); w.classList.toggle('live', !still.matches);
-      const U = parseFloat(getComputedStyle(h3[0]).fontSize) / 18, bar = innerWidth <= 1100 ? document.querySelector('.tc')?.offsetHeight || 0 : 0, side = w.matches('.side'), room = innerHeight - bar - 32;
-      // every title, the space around it, and the longest text
-      const list = h3.reduce((a, h) => a + h.offsetHeight, 0) + (33 * N + 9) * U + Math.max(...txt.map(p => p.offsetHeight)), vc = tall() / U;
-      // the panel is the tallest card plus equal space above and below; on low windows that space (24 to 19) and the gap over the panel (40 to 24) give a little
-      const less = clamp((vc + 88 - (room - list) / U) / 26), air = 24 - 5 * less, gp = 40 - 16 * less, H = side ? Math.max(list, (vc + 48) * U) : list + (gp + vc + 2 * air) * U, s = Math.min(1, room / H);
-      set(!still.matches && innerWidth > (side ? 1100 : 700) && s >= .77); if (!pin) return draws();
+      const U = parseFloat(getComputedStyle(h3[0]).fontSize) / 18, bar = innerWidth <= 1100 ? document.querySelector('.tc')?.offsetHeight || 0 : 0, room = innerHeight - bar - 32;
+      // the picture stands under the list, as designed. On a window too low for that it stands beside it, if that lets the section hold still
+      const size = side => {
+        w.classList.toggle('side', side);
+        // every title, the space around it, and the longest text
+        const list = h3.reduce((a, h) => a + h.offsetHeight, 0) + (33 * N + 9) * U + Math.max(...txt.map(p => p.offsetHeight)), vc = tall() / U;
+        // the panel is the tallest card plus equal space above and below; on low windows that space (24 to 19) and the gap over the panel (40 to 24) give a little
+        const less = clamp((vc + 88 - (room - list) / U) / 26), air = 24 - 5 * less, gp = 40 - 16 * less, H = side ? Math.max(list, (vc + 48) * U) : list + (gp + vc + 2 * air) * U, s = Math.min(1, room / H);
+        return { air, gp, H, s };
+      };
+      const may = !still.matches && innerWidth > 700; if (may) set(true);      // measured as it will stand
+      let z = size(false); if (z.s < .83 && innerWidth > 1100) { const y = size(true); if (y.s > z.s && y.s >= .77) z = y; else size(false); }
+      const { air, gp, H, s } = z; set(may && s >= .77); if (!pin) { w.classList.remove('side'); return draws(); }
       g.style.setProperty('--u', U * s + 'px'); g.style.setProperty('--gp', gp); g.style.setProperty('--ph', tall() / (U * s) + 2 * air); g.style.setProperty('--hh', H / U); T = bar + Math.max(16, (innerHeight - bar - H * s) / 2); track = Math.max(1280, innerHeight * 1.9) * N / 4;
       w.style.setProperty('--T', T + 'px'); w.style.setProperty('--B', bar + 'px'); w.style.height = H * s + track + 'px'; const k = Math.max(0, at); at = -1; show(k); draws();
     };
