@@ -320,7 +320,6 @@
 .q-r2 li:hover{background:var(--hov)}
 .q-p{position:relative;height:calc(219*var(--u));overflow:hidden}
 .q-p img{display:block;width:100%;height:100%;object-fit:cover}
-.q-p.q-n{background:#E3E7F6}
 .q-p .lo{position:absolute;left:50%;top:50%;height:auto;object-fit:contain;translate:-50% -50%}
 .q-p.q-lg{display:grid;place-items:center;background:#FAE5EC}
 .q-p.q-lg img:first-child{position:absolute;left:50%;top:calc(-36*var(--u));width:auto;height:calc(291*var(--u));transform:translateX(-50%);opacity:.38}
