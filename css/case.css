@@ -104,6 +104,8 @@
 .pin .stp>li{transition:padding var(--stp)}
 
 .pin .stb .tx{box-sizing:border-box;min-height:var(--tx,0)}
+/* and the list itself has a set height (--lh): on a quick scroll one step may close before the next is open */
+.pin .stp{box-sizing:border-box;height:var(--lh,auto)}
 .pin .stp>li{padding-block:calc((20 - 8*var(--c,0))*var(--u))}
 .pin .stp>li:not(.on){padding-block:calc((16 - 7*var(--c,0))*var(--u))}
 .lq .pin .stp h3,.pin .stb{font-size:calc((18 - 2*var(--c,0))*var(--u));line-height:calc((28 - 4*var(--c,0))*var(--u))}
