@@ -107,10 +107,10 @@ html:not(.js) .z-s:not(:first-child){display:none}
 .z-o dt{font-size:calc(14*var(--u));line-height:calc(22*var(--u));color:var(--grey)}
 
 /* ---------- every case study ---------- */
-/* the picture ends a margin before the fifth column; names start on it, results on the seventh, channels end with the twelfth */
-.z-w{display:grid;grid-template-columns:calc((100% - 2*var(--px))/3) minmax(0,1fr);column-gap:calc(var(--px)/2);scroll-margin-top:0}
+/* the picture ends a margin before the fifth column, where the rows' rules begin, on one line with the questions further down; names start on the column, results on the seventh, channels end with the twelfth */
+.z-w{display:grid;grid-template-columns:calc((100% - 2*var(--px))/3) minmax(0,1fr);scroll-margin-top:0}
 .z-wt{padding:calc(40*var(--u)) 0 calc(48*var(--u)) calc(32*var(--u))}
-.z-w h2{display:flex;gap:calc(10*var(--u));font-size:calc(36*var(--u));white-space:nowrap}
+.z-w h2{display:flex;gap:calc(10*var(--u));white-space:nowrap}
 .z-w h2 em{margin-top:calc(2*var(--u));font-style:normal;font-size:calc(16*var(--u));line-height:1.3;font-weight:500;letter-spacing:0;color:var(--grey);font-variant-numeric:tabular-nums}
 .z-fs{display:flex;gap:calc(4*var(--u));margin-top:calc(24*var(--u))}
 .z-fs button{all:unset;display:flex;align-items:center;gap:calc(7*var(--u));height:calc(36*var(--u));padding:0 calc(13*var(--u));border-radius:2px;background:#F1F7F7;font-size:calc(14*var(--u));font-weight:500;color:var(--ink);white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
@@ -133,7 +133,7 @@ html:not(.js) .z-s:not(:first-child){display:none}
 .z-pv>a{position:absolute;inset:0;z-index:2}
 .z-cp svg{transition:transform .3s var(--e)}
 @media(hover:hover){.z-pv:hover .z-cp svg{transform:translate(2px,-2px)}}
-.z-r{position:relative;display:grid;grid-template-columns:25% minmax(0,1fr) auto;align-items:center;height:calc(86*var(--u));padding:0 var(--px) 0 calc(var(--px)/2);border-bottom:1px solid var(--rule);transition:background .6s linear}
+.z-r{position:relative;display:grid;grid-template-columns:25% minmax(0,1fr) auto;align-items:center;height:calc(86*var(--u));padding:0 var(--px);border-bottom:1px solid var(--rule);transition:background .6s linear}
 .z-r:last-child{border-bottom-color:transparent}
 .z-r[hidden]{display:none}
 .z-r h3{font-size:calc(20*var(--u));line-height:calc(26*var(--u));letter-spacing:-.015em;font-weight:600;color:var(--ink);white-space:nowrap;transition:color .6s linear}
@@ -151,6 +151,8 @@ html:not(.js) .z-s:not(:first-child){display:none}
 
 /* questions, as on the homepage. The rule stands on the page's own grid: the questions start on the fifth column, like everything above them */
 @media(min-width:1101px){.zz .fq{grid-template-columns:calc((100% - 2*var(--px))/3) minmax(0,1fr)}.zz .fq2 :is(button,p){padding-left:calc(var(--px) - 1px)}.zz .fq1 .h2{font-size:calc(40*var(--u));line-height:1.2}}
+/* about 75 characters a line */
+.zz .fi p{box-sizing:border-box;max-width:calc(628*var(--u))}
 
 /* the closing section comes from the homepage */
 .zz .cx b{color:var(--ink)}.zz .cx.dk b,.zz .cx .dkt b{color:#fff}
@@ -169,7 +171,7 @@ html:not(.js) .z-s:not(:first-child){display:none}
  .z-o{display:block;padding-inline:calc(20*var(--u))}.z-ol{padding:0 0 calc(20*var(--u))}
  .z-o h2{font-size:calc(36*var(--u))}.z-o dl{margin-top:calc(56*var(--u))}
  /* no room beside the rows: each one carries its own small picture */
- .z-w{display:block}.z-pv{display:none}
+ .z-w{display:block}.z-pv{display:none}.z-w h2{font-size:calc(36*var(--u))}
  .z-wt{display:flex;align-items:center;justify-content:space-between;gap:calc(20*var(--u));padding:calc(36*var(--u)) calc(20*var(--u));border-bottom:1px solid var(--rule)}
  .z-fs{margin:0}
  .z-r{grid-template-columns:calc(94*var(--u)) calc(25% - 5*var(--u)) minmax(0,1fr) auto;column-gap:calc(20*var(--u));height:auto;min-height:calc(98*var(--u));padding:calc(14*var(--u)) calc(20*var(--u))}

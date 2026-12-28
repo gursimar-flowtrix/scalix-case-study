@@ -12,9 +12,10 @@
 .q-h1{display:grid;grid-template-columns:minmax(0,1fr) calc(100%*5/12);gap:var(--px);margin-top:calc(40*var(--u))}
 .q-h2{display:flex;flex-direction:column;align-items:flex-start}
 
-.q-h h1{margin-top:calc(24*var(--u));font-size:calc(56*var(--u));line-height:1.05;letter-spacing:-.03em;font-weight:600;color:var(--ink)}
-.q-h h1.lg{font-size:calc(48*var(--u));line-height:1.08}
-.q-h h1 span{display:block;color:#7A8787;text-wrap:balance}
+/* one size on every page; the two halves of a title each break into lines of about the same length */
+.q-h h1{margin-top:calc(24*var(--u));font-size:calc(48*var(--u));line-height:1.08;letter-spacing:-.03em;font-weight:600;color:var(--ink)}
+.q-h h1 span{display:block;text-wrap:balance}
+.q-h h1 span+span{color:#7A8787}
 .q-h2>p{margin-top:calc(24*var(--u));max-width:calc(560*var(--u));font-size:calc(16*var(--u));line-height:1.5;font-weight:500}
 .q-h .ctas{display:flex;flex-wrap:wrap;gap:calc(12*var(--u));margin:auto 0 0;padding-top:calc(32*var(--u))}
 
@@ -76,7 +77,10 @@
 .lq .art{--in:0px;padding-top:calc(48*var(--u));font:inherit;color:inherit}
 .lq .as{padding:0 var(--px) calc(64*var(--u))}
 .lq .as+.as{border-top:0}
-.lq .as>:is(h2,h3,p){max-width:none}
+.lq .as>:is(h2,h3){max-width:none}
+/* about 75 characters a line; tables, charts and pictures keep the whole width */
+.lq{--ms:calc(650*var(--u))}
+.lq .as>:is(p,ul,ol){max-width:var(--ms)}
 .lq .as>*+*{margin-top:calc(24*var(--u))}
 .lq .art h2,.q-r h2{font-size:calc(32*var(--u));line-height:1.15;letter-spacing:-.01em;font-weight:600;color:var(--ink);text-wrap:wrap}
 .lq .art strong{font-weight:600}
@@ -90,14 +94,14 @@
 
 
 .lq #strategy>h2+p{margin-top:calc(16*var(--u))}
-@media(min-width:701px){.lq #strategy>h2+p{line-height:1.2}}
 .q-st{--stp:.35s cubic-bezier(.42,0,.58,1);--T:16px;--B:0px}
 .stp{list-style:none;border-bottom:1px solid var(--rule)}
 .stp>li{padding:calc(20*var(--u)) 0;border-top:1px solid var(--rule)}
 .lq .stp h3{font-size:calc(18*var(--u));line-height:calc(28*var(--u));letter-spacing:0;text-wrap:wrap}
 .stb{display:grid;grid-template-rows:1fr;font-size:calc(18*var(--u));line-height:calc(28*var(--u))}
 .stb>div{min-height:0;overflow:hidden}
-.stb .tx{padding-top:calc(8*var(--u))}
+
+.stb .tx{max-width:var(--mw,var(--ms));padding-top:calc(8*var(--u))}
 .stb .tx>*+*{margin-top:calc(10*var(--u))}
 .stb .ls2{gap:calc(8*var(--u))}
 .pin .q-sg{position:sticky;top:max(var(--T),calc(var(--nt) + var(--B) + 8px));transition:top .35s cubic-bezier(.2,.7,.2,1)}
@@ -251,7 +255,7 @@
 .ba-f.lone dd{font-size:calc(40*var(--u));letter-spacing:-.03em}
 .ba-f.lone dt{margin-top:calc(8*var(--u));font-size:calc(16*var(--u));line-height:1.5;font-weight:600}
 .ba-f small{display:block;margin-top:calc(2*var(--u));font-size:calc(14*var(--u));line-height:1.5;font-weight:400;color:var(--txt)}
-.ba-f.n3 div:first-child{grid-column:span 2}
+.ba-f.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ba-f div{padding:calc(20*var(--u)) calc(12*var(--u)) calc(24*var(--u)) calc(24*var(--u))}.ba-f div+div{border-left:1px solid #C9DED7}
 .ba-f dd{font-weight:600}.ba-f dt{margin-top:calc(4*var(--u));color:var(--ink)}
 .lq .art .nt{font-size:calc(14*var(--u));line-height:1.6}
@@ -306,9 +310,8 @@
 .lq .cx b{color:var(--ink)}.lq .cx.dk b,.lq .cx .dkt b{color:#fff}
 
 @media(max-width:1100px){
- .q-h h1{text-wrap:balance}
  .lq{--px:calc(20*var(--u))}
- .q-h h1,.q-h h1.lg{font-size:clamp(calc(36*var(--u)),5vw,calc(56*var(--u)))}
+ .q-h h1{font-size:clamp(calc(36*var(--u)),5vw,calc(48*var(--u)))}
  .q-h1{gap:calc(28*var(--u))}
 
  .lq .tc1{padding:0}.tc-t{display:none}
@@ -331,7 +334,7 @@
  .lq{font-size:calc(17*var(--u));line-height:1.6}
  .q-h{padding-bottom:calc(32*var(--u))}
  .q-h1{margin-top:calc(28*var(--u))}
- .q-h h1,.q-h h1.lg{font-size:calc(36*var(--u))}
+ .q-h h1{font-size:calc(36*var(--u))}
  .q-m{flex-wrap:wrap}
  .q-m>p{flex:1 0 100%;flex-wrap:wrap;gap:calc(4*var(--u)) calc(12*var(--u));padding-block:calc(14*var(--u))}
  .q-m .q-rd{flex:1;margin:0;padding:0 var(--px);border-top:1px solid var(--rule)}
@@ -354,7 +357,7 @@
  .lq .ba h3,.ba-c dl div,.ba-f div{padding-inline:calc(14*var(--u))}
  .lq .ba h3{align-items:baseline;line-height:1.35}
  .ba-f{grid-template-columns:1fr 1fr}.ba-f div:nth-child(3){border-left:0}.ba-f div:nth-child(n+3){border-top:1px solid #C9DED7}
- .ba-f.n3 div:nth-child(2){border-left:0;border-top:1px solid #C9DED7}.ba-f.n3 div:nth-child(3){border-left:1px solid #C9DED7}
+ .ba-f.n3{grid-template-columns:minmax(0,1fr)}.ba-f.n3 div+div{border-left:0;border-top:1px solid #C9DED7}
  .ba-c .nr,.ba-f dd{font-size:calc(28*var(--u))}
  .bm .sqs{gap:calc(3*var(--u));padding-right:var(--g)}
  .v-b .sqs{gap:calc(2*var(--u))}
