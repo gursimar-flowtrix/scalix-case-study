@@ -375,11 +375,12 @@ h2,h3,p,ul{margin:0}
 ul{padding:0;list-style:none}
 a{color:inherit}
 .pgf{position:relative;margin:0 var(--ins)}
-.pgf::before,.pgf::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:var(--rule);z-index:6;pointer-events:none}
-.pgf::before{left:0}.pgf::after{right:-1px}
+/* rules are borders, not 1px boxes: on a screen at 125% a box may come out two pixels thick */
+.pgf::before,.pgf::after{content:"";position:absolute;top:0;bottom:0;width:0;border-left:1px solid var(--rule);z-index:6;pointer-events:none}
+.pgf::before{left:0}.pgf::after{left:100%}
 .sec{position:relative}
 /* the rule under a section runs the full width of the window */
-.sec::after,.hero::after{content:"";position:absolute;z-index:5;left:calc(-1*var(--ins));right:calc(-1*var(--ins));bottom:0;height:1px;background:var(--rule);pointer-events:none}
+.sec::after,.hero::after{content:"";position:absolute;z-index:5;left:calc(-1*var(--ins));right:calc(-1*var(--ins));bottom:0;height:0;border-top:1px solid var(--rule);pointer-events:none}
 .bot{height:calc(78*var(--u))}
 .h2{font-weight:600;font-size:clamp(calc(34*var(--u)),3.75vw,calc(48*var(--u)));line-height:1;letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
 .lead{font-size:calc(16*var(--u));line-height:1.5;font-weight:500;color:var(--grey)}
