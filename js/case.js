@@ -11,33 +11,35 @@
     let pin = false, at = -1, T = 16, track = 1, due = 0;
     const show = k => {
       if (k === at) return; at = k; pan.style.setProperty('--v', home[k].style.getPropertyValue('--v'));
-      li.forEach((l, i) => { l.classList.toggle('on', i === k); pic[i].classList.toggle('on', i === k); h3[i].firstElementChild?.setAttribute('aria-expanded', i === k); }); card.style.height = pic[k].offsetHeight + 'px';
+      li.forEach((l, i) => { l.classList.toggle('on', i === k); pic[i].classList.toggle('on', i === k); h3[i].firstElementChild?.setAttribute('aria-expanded', i === k); });
     };
     const go = k => scrollTo({ top: w.getBoundingClientRect().top + scrollY - T + track * (k + .72) / N, behavior: 'smooth' });
     const set = on => {
       if (on === pin) return; pin = on; at = -1; w.classList.toggle('pin', on);
       pic.forEach((p, i) => { (on ? card : home[i]).append(p); home[i].hidden = on; if (!on) { li[i].classList.remove('on'); p.classList.remove('on'); } });
       h3.forEach((h, i) => { if (on) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-controls', 'sp' + (i + 1)); b.append(...h.childNodes); b.addEventListener('click', () => go(i)); h.append(b); } else h.replaceChildren(...h.firstElementChild.childNodes); });
-      if (!on) w.style.height = card.style.height = '';
+      if (!on) w.style.height = '';
     };
-    const tall = () => Math.max(...pic.map(p => p.offsetHeight)) + 2;
-    // hold the section only where list and picture fit the window. On low windows they first draw together (--c), then get a little smaller
+    const top = a => Math.max(...a.map(e => e.offsetHeight));
+    // open steps: should one card need more than the common height, all of them get it
+    const open = () => { set(false); g.style.removeProperty('--c'); g.style.setProperty('--tall', top(pic) + 'px'); draws(); };
+    // hold the section only where list and picture fit the window. On low windows first the list draws together (--c), then the picture (--d), then both get a little smaller
     const fit = () => {
-      ['--u', '--c'].forEach(v => g.style.removeProperty(v)); ['--u', '--ph', '--gp', '--w'].forEach(v => pan.style.removeProperty(v)); w.classList.toggle('live', !still.matches);
+      ['--u', '--c', '--tx', '--tall'].forEach(v => g.style.removeProperty(v)); ['--u', '--d', '--gp', '--air', '--w'].forEach(v => pan.style.removeProperty(v)); w.classList.toggle('live', !still.matches);
       const U = parseFloat(getComputedStyle(h3[0]).fontSize) / 18, bar = innerWidth <= 1100 ? document.querySelector('.tc')?.offsetHeight || 0 : 0, room = innerHeight - bar - 24;
-      const may = !still.matches && innerWidth > 700; if (!may) { set(false); return draws(); } set(true);
+      const may = !still.matches && innerWidth > 700; if (!may) return open(); set(true);
       pan.style.setProperty('--w', 392 * U + 'px');
-      const size = c => {
-        const k = 1 - .16 * c, air = 24 - 10 * c, gp = 40 - 20 * c; g.style.setProperty('--c', c); pan.style.setProperty('--u', U * k + 'px');
-        // every title, the space around it, the longest text; then the tallest card with equal space above and below
-        const list = h3.reduce((a, h) => a + h.offsetHeight, 0) + (2 * (16 - 7 * c) * N + 2 * (4 - c)) * U + N + 1 + Math.max(...txt.map(p => p.offsetHeight));
-        return { c, k, air, gp, H: list + (gp + 2 * air) * U + tall() };
+      const size = t => {
+        const c = Math.min(1, t), d = Math.max(0, t - 1), k = 1 - .16 * d, air = 24 - 10 * d, gp = 40 - 20 * c; g.style.setProperty('--c', c); pan.style.setProperty('--d', d); pan.style.setProperty('--u', U * k + 'px');
+        // every title, the space around it, the longest text; then the card with equal space above and below
+        const list = h3.reduce((a, h) => a + h.offsetHeight, 0) + (2 * (16 - 7 * c) * N + 2 * (4 - c)) * U + N + 1 + top(txt);
+        return { c, k, air, gp, H: list + (gp + 2 * air) * U + card.offsetHeight };
       };
-      let z = size(0); if (z.H > room) { z = size(1); if (z.H < room) { let a = 0, b = 1; for (let i = 0; i < 5; i++) { const m = (a + b) / 2; size(m).H > room ? a = m : b = m; } z = size(b); } }
+      let z = size(0); if (z.H > room) { z = size(2); if (z.H < room) { let a = 0, b = 2; for (let i = 0; i < 6; i++) { const m = (a + b) / 2; size(m).H > room ? a = m : b = m; } z = size(b); } }
       const s = Math.min(1, room / z.H), u = U * s, H = z.H * s;
       // not where the words would become too small to read: there every step stands open with its own picture
-      if ((18 - 2 * z.c) * u < 12.5 || 14 * z.k * u < 10.4) { set(false); g.style.removeProperty('--c'); pan.style.removeProperty('--u'); return draws(); }
-      g.style.setProperty('--u', u + 'px'); pan.style.setProperty('--u', u * z.k + 'px'); pan.style.setProperty('--gp', z.gp * u + 'px'); pan.style.setProperty('--ph', tall() + 2 * z.air * u + 'px');
+      if ((18 - 2 * z.c) * u < 12.5 || 14 * z.k * u < 10.4) return open();
+      g.style.setProperty('--u', u + 'px'); pan.style.setProperty('--u', u * z.k + 'px'); pan.style.setProperty('--gp', z.gp * u + 'px'); pan.style.setProperty('--air', z.air * u + 'px'); g.style.setProperty('--tx', top(txt) + 'px');
       T = bar + Math.max(12, (innerHeight - bar - H) / 2); track = Math.max(1280, innerHeight * 1.9) * N / 4;
       w.style.setProperty('--T', T + 'px'); w.style.setProperty('--B', bar + 'px'); w.style.height = H + track + 'px'; const k = Math.max(0, at); at = -1; show(k); draws();
     };

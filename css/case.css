@@ -103,6 +103,7 @@
 .pin .q-sg{position:sticky;top:max(var(--T),calc(var(--nt) + var(--B) + 8px));transition:top .35s cubic-bezier(.2,.7,.2,1)}
 .pin .stp>li{transition:padding var(--stp)}
 
+.pin .stb .tx{box-sizing:border-box;min-height:var(--tx,0)}
 .pin .stp>li{padding-block:calc((20 - 8*var(--c,0))*var(--u))}
 .pin .stp>li:not(.on){padding-block:calc((16 - 7*var(--c,0))*var(--u))}
 .lq .pin .stp h3,.pin .stb{font-size:calc((18 - 2*var(--c,0))*var(--u));line-height:calc((28 - 4*var(--c,0))*var(--u))}
@@ -118,21 +119,23 @@
 .vz,.stv{--dots:radial-gradient(circle at 1px 1px,rgba(19,32,31,.12) 1px,transparent 1.4px) 8.5px 6px/15.4px 16px;display:grid;place-items:center;padding:calc(24*var(--u)) calc(16*var(--u));background:var(--dots) var(--v)}
 .vz{margin-top:calc(20*var(--u))}
 .vz[hidden]{display:none}
-
-.stv{height:var(--ph,calc(394*var(--u)));margin-top:var(--gp,calc(40*var(--u)));padding-block:0;align-content:center;background:var(--dots);background-color:var(--v);transition:background-color var(--stp)}
-.stc{display:grid;align-items:start;overflow:hidden;transition:height var(--stp)}
+/* one height for every step and every case study: the card is always --ch high, with the same space above and below it. Its rows share the height */
+.vz,.stv{--ch:max(calc((320 - 36*var(--d,0))*var(--u)),var(--tall,0px))}
+.stv{margin-top:var(--gp,calc(40*var(--u)));padding-block:var(--air,calc(24*var(--u)));background:var(--dots);background-color:var(--v);transition:background-color var(--stp)}
+.stc{display:grid;overflow:hidden}
 /* four columns wide, on the page's own lines */
-:is(.vz>.vc,.stc){box-sizing:border-box;width:min(100%,calc(392*var(--u)));background:#fff;border:1px solid var(--rule)}
+:is(.vz>.vc,.stc){box-sizing:border-box;width:min(100%,calc(392*var(--u)));min-height:var(--ch);background:#fff;border:1px solid var(--rule)}
 /* the new card takes over at once: no overlapping words and no empty card in between */
 .stc>.vc{grid-area:1/1;min-width:0;visibility:hidden}
 .stc>.vc.on{visibility:visible;animation:vc-in .3s ease-out}
 @keyframes vc-in{from{opacity:.4;transform:translateY(calc(8*var(--u)))}}
 .stv:empty,.stv:not(:has(.vc)){display:none}
-.vc{--g:calc(24*var(--u));font-size:calc(16*var(--u));line-height:calc(24*var(--u));color:var(--ink)}
+.vc{--g:calc(24*var(--u));display:flex;flex-direction:column;font-size:calc(16*var(--u));line-height:calc(24*var(--u));color:var(--ink)}
 .vc p{padding:var(--g) var(--g) 0;font-weight:600}
 .vc .v-m{color:var(--txt)}
-.vc .v-t{padding-block:calc(16*var(--u))}
+:is(.vc .v-t,.v-w>p){padding-block:calc((16 - 4*var(--d,0))*var(--u))}
 .vc :is(ul,dl){list-style:none}
+.vc>ul{flex:1;display:flex;flex-direction:column}.vc>ul>li{flex:1 0 0;box-sizing:border-box}
 /* figures at the foot of a card */
 .v-n{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-top:1px solid var(--rule)}
 .v-q+.v-n{border-top:0}
@@ -142,13 +145,13 @@
 .v-n dd{margin-top:calc(2*var(--u));font-size:calc(14*var(--u));line-height:calc(20*var(--u));color:var(--txt)}
 .vc .v-o{padding:0 var(--g) calc(18*var(--u));font-size:calc(13*var(--u));line-height:calc(20*var(--u));font-weight:400;color:var(--txt)}
 /* one thing leads to the next */
-.v-f li{position:relative;padding:calc(14*var(--u)) var(--g) calc(14*var(--u)) calc(56*var(--u));border-top:1px solid var(--rule);font-weight:600}
+.v-f li{position:relative;display:flex;flex-direction:column;justify-content:center;padding:calc(7*var(--u)) var(--g) calc(7*var(--u)) calc(56*var(--u));border-top:1px solid var(--rule);font-weight:600}
 .v-f li span{display:block;font-size:calc(14*var(--u));line-height:calc(20*var(--u));font-weight:400;color:var(--txt)}
-.v-f li::before{content:"";position:absolute;z-index:1;left:var(--g);top:calc(20*var(--u));width:calc(12*var(--u));height:calc(12*var(--u));background:var(--s2)}
-.v-f li:not(:last-child)::after{content:"";position:absolute;left:calc(var(--g) + 5.25*var(--u));top:calc(32*var(--u));bottom:calc(-21*var(--u));width:calc(1.5*var(--u));background:var(--s1)}
+.v-f li::before{content:"";position:absolute;z-index:1;left:var(--g);top:calc(50% - 6*var(--u));width:calc(12*var(--u));height:calc(12*var(--u));background:var(--s2)}
+.v-f li:not(:last-child)::after{content:"";position:absolute;left:calc(var(--g) + 5.25*var(--u));top:50%;height:calc(100% + 1px);width:calc(1.5*var(--u));background:var(--s1)}
 /* so many of a hundred */
-.v-s .sqs{padding:0 var(--g) var(--g)}
-.v-s p b{font-size:calc(32*var(--u));line-height:calc(37*var(--u));letter-spacing:-.01em}
+.v-s .sqs{margin-top:auto;padding:0 var(--g) var(--g)}
+.v-s p b{margin-top:calc(4*var(--u));font-size:calc(56*var(--u));line-height:calc(64*var(--u));letter-spacing:-.02em}
 .v-s p span{display:block;font-size:calc(14*var(--u));line-height:calc(20*var(--u));font-weight:400;color:var(--txt)}
 .vc.v-s p{padding-block:calc(18*var(--u))}
 .v-s i{border:1px solid #9FB0B0}.v-s i.fl{background:var(--ink);border-color:var(--ink)}
@@ -156,34 +159,29 @@
 .v-d svg{width:calc(13*var(--u));height:calc(13*var(--u))}
 .sqs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:calc(4*var(--u))}
 .sqs i{box-sizing:border-box;aspect-ratio:1}
-.bm .sqs{padding:calc(14*var(--u)) calc(40*var(--u)) var(--g) var(--g)}
+.bm .sqs{margin-bottom:auto;padding:calc(14*var(--u)) calc(40*var(--u)) var(--g) var(--g)}
+.bm p:not(.v-d){margin-top:auto}
 .bm .sqs i{border:1px solid #9FB0B0}
 .bm .q-b i{background:var(--ink);border-color:var(--ink)}
-.v-w p{padding-block:calc(18*var(--u))}
-.v-w li span{flex:none}.v-w li{display:flex;justify-content:space-between;align-items:center;gap:calc(12*var(--u));padding:calc(18*var(--u)) var(--g);border-top:1px solid var(--rule)}
+.v-w li span{flex:none}.v-w li{display:flex;justify-content:space-between;align-items:center;gap:calc(12*var(--u));padding:calc(7*var(--u)) var(--g);border-top:1px solid var(--rule)}
 .v-w span{display:flex;align-items:center;gap:calc(10*var(--u));font-size:calc(14*var(--u))}
 .v-w .q-no{color:#667373}
 .v-w svg{width:calc(24*var(--u));height:calc(24*var(--u))}
-.vc .v-q{display:flex;align-items:center;gap:calc(12*var(--u));padding-block:calc(18*var(--u));border-bottom:1px solid var(--rule);font-weight:400}
+.vc .v-q{display:flex;align-items:center;gap:calc(12*var(--u));padding-block:calc((16 - 5*var(--d,0))*var(--u));border-bottom:1px solid var(--rule);font-weight:400}
 .v-q svg{width:calc(18*var(--u));height:calc(18*var(--u))}
-.v-b dl:not(.v-n){display:grid;gap:calc(20*var(--u));padding:calc(20*var(--u)) var(--g) var(--g)}
+.v-b dl:not(.v-n){flex:1;display:grid;align-content:space-evenly;gap:calc(14*var(--u));padding:calc(20*var(--u)) var(--g) calc((24 - 8*var(--d,0))*var(--u))}
 .v-b .v-t+dl:not(.v-n){padding-top:0}.v-b dl:has(+.v-o){padding-bottom:calc(14*var(--u))!important}
 .v-b dl:not(.v-n)>div{display:grid;grid-template-columns:calc(92*var(--u)) minmax(0,calc(222*var(--u)));justify-content:space-between}
 .v-b dl:not(.v-n) dt{font-size:calc(14*var(--u));line-height:calc(22*var(--u));color:var(--txt)}
 .v-b b{display:block;font-size:calc(32*var(--u));line-height:calc(37*var(--u));letter-spacing:-.01em}
 .v-b .sqs{gap:calc(3*var(--u))}
 .v-b .sqs i{background:var(--s1,#B9ABE6)}.v-b .q-o i{background:var(--s2,#8F78D6)}
-.v-c .v-q{padding-block:calc(16*var(--u))}
+.v-c .v-q{flex:1 0 0;box-sizing:border-box;padding-block:calc(7*var(--u))}
 .v-c dl:not(.v-n){display:grid;grid-template-columns:1fr 1fr}
 .v-c dl:not(.v-n) div{padding:calc(20*var(--u)) calc(12*var(--u)) calc(20*var(--u)) var(--g)}
 .v-c dl:not(.v-n) div+div{border-left:1px solid var(--rule)}
 .v-c dt{font-size:calc(24*var(--u));line-height:calc(28*var(--u));letter-spacing:-.01em;font-weight:600}
 .v-c dd{margin-top:calc(2*var(--u));font-size:calc(14*var(--u));line-height:calc(22*var(--u));color:var(--txt)}
-/* the rows of a card draw together with the rest on low windows */
-.pin .v-w li{padding-block:calc((18 - 7*var(--c,0))*var(--u))}
-.pin .v-f li{padding-block:calc((14 - 4*var(--c,0))*var(--u))}
-.pin .vc .v-q{padding-block:calc((16 - 5*var(--c,0))*var(--u))}
-.pin .vc .v-t{padding-block:calc((16 - 4*var(--c,0))*var(--u))}
 /* .live: every picture is drawn by the scroll, square by square and row by row (.dn = reached). The words are there from the start; only the marks and figures light up */
 .live .sqs i{transition:background-color .16s,border-color .16s}
 .live .q-a i:not(.dn){background:var(--ink);border-color:var(--ink)}
