@@ -24,8 +24,8 @@
     const rule = () => parseFloat(getComputedStyle(li[0]).borderTopWidth);
     const list = (c, u) => h3.reduce((a, h) => a + h.getBoundingClientRect().height, 0) + (2 * (16 - 7 * c) * N + 2 * (4 - c)) * u + (N + 1) * rule() + Math.max(...txt.map(p => p.getBoundingClientRect().height));
     // open steps: should one card need more than the common height, all of them get it
-    const open = () => { set(false); ['--c', '--lh'].forEach(v => g.style.removeProperty(v)); g.style.setProperty('--tall', top(pic) + 'px'); draws(); };
-    // hold the section only where list and picture fit the window. On low windows first the list draws together (--c), then the picture (--d), then both get a little smaller
+    const open = () => { set(false); ['--c', '--lh', '--mw'].forEach(v => g.style.removeProperty(v)); g.style.setProperty('--tall', top(pic) + 'px'); draws(); };
+    // hold the section only where list and picture fit the window. On low windows first the space in the list gives way (--c), then the picture draws together (--d), then titles and picture get a little smaller. The text keeps the page's own size
     const fit = () => {
       ['--u', '--c', '--tx', '--lh', '--tall', '--mw'].forEach(v => g.style.removeProperty(v)); ['--u', '--d', '--gp', '--air', '--w'].forEach(v => pan.style.removeProperty(v)); w.classList.toggle('live', !still.matches);
       const U = parseFloat(getComputedStyle(h3[0]).fontSize) / 18, bar = innerWidth <= 1100 ? document.querySelector('.tc')?.offsetHeight || 0 : 0, room = innerHeight - bar - 24;
@@ -36,12 +36,15 @@
         // every title, the space around it, the longest text; then the card with equal space above and below
         return { c, k, air, gp, H: list(c, U) + (gp + 2 * air) * U + card.offsetHeight };
       };
-      // the words keep to about 75 characters a line where the window has the height for it. Where it hasn't, they run wider before they get smaller
-      let z; for (const m of [650, 710, 784]) { g.style.setProperty('--mw', m < 784 ? m * U + 'px' : 'none'); z = size(0); if (z.H <= room) break; }
-      if (z.H > room) { z = size(2); if (z.H < room) { let a = 0, b = 2; for (let i = 0; i < 6; i++) { const m = (a + b) / 2; size(m).H > room ? a = m : b = m; } z = size(b); } }
-      const s = Math.min(1, room / z.H), u = U * s, H = z.H * s;
-      // not where the words would become too small to read: there every step stands open with its own picture
-      if ((18 - 2 * z.c) * u < 12.5 || 14 * z.k * u < 10.4) return open();
+      const best = () => {
+        let z = size(0); if (z.H > room) { z = size(2); if (z.H < room) { let a = 0, b = 2; for (let i = 0; i < 6; i++) { const m = (a + b) / 2; size(m).H > room ? a = m : b = m; } z = size(b); } }
+        // all but the text itself, which keeps its size
+        const F = top(txt), s = Math.min(1, (room - F) / (z.H - F)), u = U * s;
+        return { z, u, H: (z.H - F) * s + F, ok: 18 * u >= 14 && 14 * z.k * u >= 10.4 };
+      };
+      // where the titles or the words in the picture would become too small to read, the text may use the whole width; if that isn't enough, every step stands open with its own picture
+      let r = best(); if (!r.ok) { g.style.setProperty('--mw', 'none'); r = best(); } if (!r.ok) return open();
+      const { z, u, H } = r;
       g.style.setProperty('--u', u + 'px'); pan.style.setProperty('--u', u * z.k + 'px'); pan.style.setProperty('--gp', z.gp * u + 'px'); pan.style.setProperty('--air', z.air * u + 'px'); g.style.setProperty('--tx', top(txt) + 'px'); g.style.setProperty('--lh', list(z.c, u) + 'px');
       T = bar + Math.max(12, (innerHeight - bar - H) / 2); track = Math.max(1280, innerHeight * 1.9) * N / 4;
       w.style.setProperty('--T', T + 'px'); w.style.setProperty('--B', bar + 'px'); w.style.height = H + track + 'px'; const k = Math.max(0, at); at = -1; show(k); draws();

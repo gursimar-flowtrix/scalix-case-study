@@ -1,5 +1,5 @@
 
-.lq{--txt:#4A5757;--px:calc(32*var(--u));--in12:100% - 2*var(--px);font-size:calc(18*var(--u));line-height:calc(28*var(--u));color:var(--txt)}
+.lq{--txt:#4A5757;--px:calc(32*var(--u));--in12:100% - 2*var(--px);font-size:calc(16*var(--u));line-height:calc(24*var(--u));color:var(--txt)}
 .lq :is(h1,h2,h3,dl,dd,dt,figure,blockquote,ol){margin:0;padding:0}
 .lq b{font-weight:600;color:var(--ink)}
 .lq .btn{white-space:nowrap}
@@ -77,10 +77,10 @@
 .lq .art{--in:0px;padding-top:calc(48*var(--u));font:inherit;color:inherit}
 .lq .as{padding:0 var(--px) calc(64*var(--u))}
 .lq .as+.as{border-top:0}
-.lq .as>:is(h2,h3){max-width:none}
-/* about 75 characters a line; tables, charts and pictures keep the whole width */
-.lq{--ms:calc(650*var(--u))}
-.lq .as>:is(p,ul,ol){max-width:var(--ms)}
+/* how wide words run; tables, charts and pictures keep the whole width. Beside the contents list they end with the eleventh of 12 columns, counted across the whole frame with gutters of 20 */
+.lq{--ms:calc(588*var(--u))}
+@media(min-width:1101px){.lq.cn{--ms:calc(87.5% + 25*var(--u))}}
+.lq .as>:is(h2,h3,p,ul,ol){max-width:var(--ms)}
 .lq .as>*+*{margin-top:calc(24*var(--u))}
 .lq .art h2,.q-r h2{font-size:calc(32*var(--u));line-height:1.15;letter-spacing:-.01em;font-weight:600;color:var(--ink);text-wrap:wrap}
 .lq .art strong{font-weight:600}
@@ -90,7 +90,7 @@
 .lq .art p{text-wrap:pretty}
 .ls2{display:grid;gap:calc(12*var(--u))}
 .ls2 li{position:relative;padding-left:calc(24*var(--u))}
-.ls2 li::before{content:"";position:absolute;left:0;top:calc(10*var(--u));width:calc(8*var(--u));height:calc(8*var(--u));background:var(--hi)}
+.ls2 li::before{content:"";position:absolute;left:0;top:calc(8*var(--u));width:calc(8*var(--u));height:calc(8*var(--u));background:var(--hi)}
 
 
 .lq #strategy>h2+p{margin-top:calc(16*var(--u))}
@@ -98,7 +98,7 @@
 .stp{list-style:none;border-bottom:1px solid var(--rule)}
 .stp>li{padding:calc(20*var(--u)) 0;border-top:1px solid var(--rule)}
 .lq .stp h3{font-size:calc(18*var(--u));line-height:calc(28*var(--u));letter-spacing:0;text-wrap:wrap}
-.stb{display:grid;grid-template-rows:1fr;font-size:calc(18*var(--u));line-height:calc(28*var(--u))}
+.stb{display:grid;grid-template-rows:1fr}
 .stb>div{min-height:0;overflow:hidden}
 
 .stb .tx{max-width:var(--mw,var(--ms));padding-top:calc(8*var(--u))}
@@ -112,7 +112,7 @@
 .pin .stp{box-sizing:border-box;height:var(--lh,auto)}
 .pin .stp>li{padding-block:calc((20 - 8*var(--c,0))*var(--u))}
 .pin .stp>li:not(.on){padding-block:calc((16 - 7*var(--c,0))*var(--u))}
-.lq .pin .stp h3,.pin .stb{font-size:calc((18 - 2*var(--c,0))*var(--u));line-height:calc((28 - 4*var(--c,0))*var(--u))}
+.lq .pin .stp h3{line-height:calc((28 - 4*var(--c,0))*var(--u))}
 .pin .stc{width:min(100%,var(--w))}
 .stp button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer}
 .stp button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
@@ -331,7 +331,6 @@
  .q-r2 li{flex-basis:min(84%,calc(380*var(--u)));min-height:0}
 }
 @media(max-width:700px){
- .lq{font-size:calc(17*var(--u));line-height:1.6}
  .q-h{padding-bottom:calc(32*var(--u))}
  .q-h1{margin-top:calc(28*var(--u))}
  .q-h h1{font-size:calc(36*var(--u))}
