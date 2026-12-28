@@ -205,6 +205,7 @@ function quotes(root){
 
 /* reading: the contents list follows, and the strategy rail fills */
 function reading(root){
+  if($('.lq'))return;      // that page marks its own list
   const S=$$('.as',root),L=$$('.tc li a',root),ab=$('.tc .ab',root),R=$$('.steps',root),bar=$('.tc nav',root);if(!S.length)return;let cur=-1;
   R.forEach(r=>{const l=r.lastElementChild;r.style.setProperty('--tail',0)});
   const f=()=>{const line=innerHeight*.34;let n=0;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<line)n=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)n=S.length-1;

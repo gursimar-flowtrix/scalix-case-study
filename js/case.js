@@ -40,6 +40,17 @@
     };
     addEventListener('scroll', () => due ||= requestAnimationFrame(draws), { passive: true }); addEventListener('resize', fit); still.addEventListener('change', fit); document.fonts?.ready.then(fit); fit();
   });
+  // the contents list: the part being read is marked, and its tint moves with it
+  const list = all('.tc li a');
+  if (list.length) {
+    const parts = list.map(a => document.getElementById(a.hash.slice(1))), ab = document.querySelector('.tc .ab'), bar = document.querySelector('.tc nav'); let cur = -1, wait = 0;
+    const mark = () => {
+      wait = 0; const line = innerHeight * .34; let n = 0; parts.forEach((s, i) => { if (s.getBoundingClientRect().top < line) n = i; }); if (n === cur) return; cur = n;
+      list.forEach((a, i) => { a.classList.toggle('on', i === n); i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+      ab.style.transform = `translateY(${list[n].offsetTop}px)`; if (innerWidth <= 1100) bar.scrollTo({ left: list[n].parentElement.offsetLeft - 20, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    };
+    addEventListener('scroll', () => wait ||= requestAnimationFrame(mark), { passive: true }); addEventListener('resize', () => { cur = -1; mark(); }); mark();
+  }
   // copy link
   all('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     const say = b.parentElement.querySelector('[role=status]');
