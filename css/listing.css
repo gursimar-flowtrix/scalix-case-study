@@ -149,6 +149,9 @@ html:not(.js) .z-s:not(:first-child){display:none}
 .z-r.on,.z-r.on :is(h3,p,span){transition-duration:.25s}
 .z-r.on{background:var(--ink)}.z-r.on h3{color:#fff}.z-r.on p{color:#C3D0CF}.z-r.on div span{background:rgba(255,255,255,.13);color:#fff}
 
+/* questions, as on the homepage. The rule stands on the page's own grid: the questions start on the fifth column, like everything above them */
+@media(min-width:1101px){.zz .fq{grid-template-columns:calc((100% - 2*var(--px))/3) minmax(0,1fr)}.zz .fq2 :is(button,p){padding-left:calc(var(--px) - 1px)}.zz .fq1 .h2{font-size:calc(40*var(--u));line-height:1.2}}
+
 /* the closing section comes from the homepage */
 .zz .cx b{color:var(--ink)}.zz .cx.dk b,.zz .cx .dkt b{color:#fff}
 

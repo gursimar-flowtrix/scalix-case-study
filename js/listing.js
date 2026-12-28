@@ -71,3 +71,5 @@ const M=FXR.MO();if(M){
  M.inView(U.map(u=>u.t),e=>{const u=m.get(e);if(!u)return;m.delete(e);FXR.seq(u.L,0,u.gap);if(u.t.matches('.z-i,.z-o dl'))FXR.roll($$('dd',u.t),.25,.1)},{margin:'0px 0px -16% 0px'});
 }
 }
+// questions, as on the homepage: one answer open at a time
+{const F=[...document.querySelectorAll('.fi')];F.forEach(f=>f.querySelector('button').addEventListener('click',()=>{const o=!f.classList.contains('on');F.forEach(x=>{const y=x===f&&o;x.classList.toggle('on',y);x.querySelector('button').setAttribute('aria-expanded',y)})}))}

@@ -101,7 +101,7 @@ if(!RM&&!STILL&&IOK){const M=$('.cta-m'),R=[{"k":26,"s":A["logos/clients/pam.svg
  const loop=async()=>{if(run)return;run=true;await wait(700);while(on){if(document.hidden){await wait(500);continue}fit();const L=mode?SMALL:WIDE,[k,to]=L[step++%L.length];if(k==='d')await dark(to);else{await flower(k,to);if(on)await stat()}}run=false};
  fit();new IntersectionObserver(es=>{on=es[es.length-1].isIntersecting;if(on)loop()},{threshold:.3}).observe(M)}
 // the closing section arrives as on the homepage: the heading word by word, the text and buttons after it, then the boxes one by one
-if(IOK){const U=[['.ct2',':scope>*',0,.08],['.cta-m',':scope>*','f',.04]].map(([t,s,k,gap])=>{const e=$(t),L=$$(s,e);L.forEach(x=>{x.dataset.r=k||(x.matches('.h2')?'w':'r')});return{t:e,L,gap}});
+if(IOK){const U=[['.fq1',':scope>*',0,.08],['.fi',':scope>*',0,.08],['.ct2',':scope>*',0,.08],['.cta-m',':scope>*','f',.04]].flatMap(([t,s,k,gap])=>$$(t).map(e=>{const L=$$(s,e);L.forEach(x=>{x.dataset.r=k||(x.matches('.h2')?'w':'r')});return{t:e,L,gap}}));
  if(!MO())$$('[data-r]').forEach(e=>delete e.dataset.r);
  else{let Q=[];const flush=()=>{const q=Q.sort((a,b)=>a.t.compareDocumentPosition(b.t)&4?-1:1);Q=[];q.forEach((u,i)=>seq(u.L,Math.min(.6,i*.12),u.gap))},M=new Map(U.map(u=>[u.t,u]));
   MO().inView(U.map(u=>u.t),e=>{const u=M.get(e);if(!u)return;M.delete(e);if(!Q.length)requestAnimationFrame(flush);Q.push(u)},{margin:'0px 0px -16% 0px'})}}
